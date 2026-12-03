@@ -777,7 +777,7 @@
     <a href="profile.html" class="nav-link">
         <i class="bi bi-person"></i> Profile
     </a>
-    <a href="#" class="nav-link" id="helpButton">
+    <a href="#help" class="nav-link" id="helpButton">
         <i class="bi bi-question-circle"></i> Help
     </a>
     <a href="#" class="nav-link" id="logoutBtn">
@@ -1220,12 +1220,36 @@
     <div class="modal-dialog modal-dialog-centered">
         <div class="modal-content">
             <div class="modal-header">
-                <h5 class="modal-title">HabitForge Help</h5>
+                <h5 class="modal-title"><i class="bi bi-question-circle text-warning me-2"></i>HabitForge Support & Help</h5>
                 <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
             </div>
             <div class="modal-body">
-                <p class="text-secondary small">Use the dashboard to manage habits, goals and daily progress.</p>
-                <div class="small text-secondary">Complete habits using the circle or check button, edit them with the pencil, and remove them with the trash button.</div>
+                <p class="text-secondary small mb-3">
+                    Complete habits using the circle or check button, edit them with the pencil, and remove them with the trash button.
+                </p>
+
+                <div class="p-3 rounded-3 mb-2" style="background:#171a1a;border:1px solid #2c3131;">
+                    <div class="fw-bold mb-1" style="color:#f6d354;font-size:12px;">Need Direct Help?</div>
+                    <div class="text-secondary small mb-3">Connect directly with Vansh on WhatsApp or Telegram:</div>
+
+                    <div class="d-grid gap-2">
+                        <a href="https://wa.me/918780530102?text=Hi%20Vansh%2C%20I%20need%20help%20with%20HabitForge"
+                           target="_blank"
+                           rel="noopener noreferrer"
+                           class="btn btn-sm fw-bold d-flex align-items-center justify-content-center gap-2"
+                           style="background:#1e3a29;border:1px solid #35a864;color:#62e69c;padding:9px;">
+                            <i class="bi bi-whatsapp fs-6"></i> Chat on WhatsApp (+91 87805 30102)
+                        </a>
+
+                        <a href="https://t.me/vanshcloud"
+                           target="_blank"
+                           rel="noopener noreferrer"
+                           class="btn btn-sm fw-bold d-flex align-items-center justify-content-center gap-2"
+                           style="background:#16293a;border:1px solid #2ea6e6;color:#66c7ff;padding:9px;">
+                            <i class="bi bi-telegram fs-6"></i> Message on Telegram (@vanshcloud)
+                        </a>
+                    </div>
+                </div>
             </div>
         </div>
     </div>
@@ -2146,8 +2170,14 @@
     document.getElementById("logoutBtn").addEventListener("click", event => {
         event.preventDefault();
         localStorage.removeItem("habitforgeUser");
+        localStorage.removeItem("habitforgeLastActivity");
         window.location.href = "login.html";
     });
+
+    /* AUTO-OPEN HELP MODAL IF NAVIGATED VIA #help */
+    if (window.location.hash === "#help") {
+        bootstrap.Modal.getOrCreateInstance(document.getElementById("helpModal")).show();
+    }
 
     /* INIT */
     setupUser();
