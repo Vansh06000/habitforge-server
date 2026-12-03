@@ -11,25 +11,28 @@
 
     <style>
         :root{
-            --bg:#080909;
+            --bg:#070808;
             --panel:#101212;
-            --panel2:#141717;
-            --border:#292d2d;
+            --panel2:#151818;
+            --border:#282c2c;
             --gold:#d4af37;
-            --gold-bright:#f4cf4c;
+            --gold-bright:#f6d354;
             --text:#f4f4f4;
-            --muted:#777d7d;
-            --green:#42b96b;
+            --muted:#7c8282;
+            --green:#42d98a;
             --red:#e34b55;
             --blue:#38a8e8;
-            --orange:#e97832;
+            --orange:#f07b32;
         }
 
         *{box-sizing:border-box}
 
         body{
             margin:0;
-            background:var(--bg);
+            background:
+                radial-gradient(circle at 88% 4%, rgba(212,175,55,.08), transparent 36%),
+                radial-gradient(circle at 12% 92%, rgba(56,168,232,.05), transparent 40%),
+                var(--bg);
             color:var(--text);
             font-family:Arial,Helvetica,sans-serif;
             font-size:13px;
@@ -38,25 +41,14 @@
 
         a{text-decoration:none}
 
-        /* ANIMATIONS */
         @keyframes fadeSlideUp{
-            0%{
-                opacity:0;
-                transform:translateY(14px);
-            }
-            100%{
-                opacity:1;
-                transform:translateY(0);
-            }
+            0%{opacity:0;transform:translateY(14px);}
+            100%{opacity:1;transform:translateY(0);}
         }
 
         @keyframes goldPulse{
-            0%,100%{
-                box-shadow:0 0 0 rgba(212,175,55,0);
-            }
-            50%{
-                box-shadow:0 0 14px rgba(212,175,55,.22);
-            }
+            0%,100%{box-shadow:0 0 0 rgba(212,175,55,0);}
+            50%{box-shadow:0 0 16px rgba(212,175,55,.32);}
         }
 
         @keyframes shimmerBar{
@@ -69,33 +61,27 @@
             to{stroke-dashoffset:0;}
         }
 
-        @keyframes popDot{
-            0%{transform:scale(0);opacity:0;}
-            70%{transform:scale(1.35);opacity:1;}
-            100%{transform:scale(1);opacity:1;}
-        }
-
         .animate-in{
             opacity:0;
             animation:fadeSlideUp .55s cubic-bezier(.22,1,.36,1) forwards;
         }
-
-        .delay-1{animation-delay:.06s}
-        .delay-2{animation-delay:.12s}
-        .delay-3{animation-delay:.18s}
-        .delay-4{animation-delay:.24s}
-        .delay-5{animation-delay:.30s}
-        .delay-6{animation-delay:.36s}
+        .delay-1{animation-delay:.05s}
+        .delay-2{animation-delay:.10s}
+        .delay-3{animation-delay:.15s}
+        .delay-4{animation-delay:.20s}
+        .delay-5{animation-delay:.25s}
+        .delay-6{animation-delay:.30s}
 
         /* SIDEBAR */
         .sidebar{
             position:fixed;
             left:0;
             top:0;
-            width:155px;
+            width:165px;
             height:100vh;
-            background:#0b0d0d;
-            border-right:1px solid #252929;
+            background:rgba(11,13,13,.96);
+            backdrop-filter:blur(10px);
+            border-right:1px solid #242828;
             padding:16px 10px;
             z-index:1000;
         }
@@ -104,16 +90,17 @@
             color:var(--gold);
             font-size:17px;
             font-weight:900;
-            margin:0 0 27px 12px;
+            margin:0 0 26px 10px;
             white-space:nowrap;
             display:flex;
             align-items:center;
+            letter-spacing:.3px;
         }
 
         .brand i{
             font-size:18px;
-            margin-right:5px;
-            filter:drop-shadow(0 0 6px rgba(212,175,55,.45));
+            margin-right:6px;
+            filter:drop-shadow(0 0 8px rgba(212,175,55,.6));
         }
 
         .nav-link{
@@ -123,7 +110,7 @@
             gap:10px;
             padding:9px 11px;
             margin:0 0 4px;
-            border-radius:7px;
+            border-radius:8px;
             font-size:11px;
             transition:all .22s ease;
         }
@@ -141,24 +128,21 @@
             transform:translateX(3px);
         }
 
-        .nav-link:hover i{
-            transform:scale(1.15);
-        }
-
         .nav-link.active{
-            color:var(--gold);
-            background:#2a220d;
-            border-left:2px solid var(--gold);
+            color:var(--gold-bright);
+            background:linear-gradient(90deg, rgba(212,175,55,.22), rgba(212,175,55,.04));
+            border-left:2.5px solid var(--gold);
+            font-weight:700;
         }
 
         .sidebar-quote{
             position:absolute;
-            left:16px;
-            right:16px;
-            bottom:23px;
+            left:14px;
+            right:14px;
+            bottom:20px;
             padding-top:10px;
-            border-top:1px solid #6b5920;
-            color:#777;
+            border-top:1px solid #594a1b;
+            color:#808585;
             font-size:9px;
             line-height:1.45;
             font-style:italic;
@@ -166,34 +150,62 @@
 
         /* MAIN */
         .main{
-            margin-left:155px;
-            padding:14px 15px 24px;
+            margin-left:165px;
+            padding:16px 18px 28px;
             min-height:100vh;
         }
 
         .topbar{
-            height:50px;
             display:flex;
-            align-items:flex-start;
+            align-items:center;
             justify-content:space-between;
-            margin-bottom:8px;
+            margin-bottom:12px;
+            gap:10px;
         }
 
         .welcome{
             font-size:23px;
             font-weight:900;
-            line-height:1.05;
+            line-height:1.1;
         }
 
         .welcome .gold{
-            color:var(--gold);
-            text-shadow:0 0 18px rgba(212,175,55,.22);
+            background:linear-gradient(90deg, #f6d354, #d4af37);
+            -webkit-background-clip:text;
+            -webkit-text-fill-color:transparent;
         }
 
         .tagline{
-            color:#777;
+            color:#7c8282;
             font-size:10px;
             margin-top:3px;
+        }
+
+        .top-right{
+            display:flex;
+            align-items:center;
+            gap:12px;
+        }
+
+        .live-pill{
+            display:flex;
+            align-items:center;
+            gap:6px;
+            background:#121614;
+            border:1px solid #263b2f;
+            color:#62e69c;
+            font-size:9px;
+            font-weight:700;
+            padding:5px 10px;
+            border-radius:20px;
+        }
+
+        .live-dot{
+            width:7px;
+            height:7px;
+            border-radius:50%;
+            background:#42d98a;
+            box-shadow:0 0 8px #42d98a;
         }
 
         .user-box{
@@ -203,22 +215,14 @@
             text-align:right;
         }
 
-        .user-email{
-            font-size:9px;
-            font-weight:700;
-        }
-
-        .user-role{
-            color:#777;
-            font-size:8px;
-            margin-top:2px;
-        }
+        .user-email{font-size:9.5px;font-weight:700;}
+        .user-role{color:#777;font-size:8px;margin-top:1px;}
 
         .avatar{
-            width:30px;
-            height:30px;
+            width:32px;
+            height:32px;
             border-radius:50%;
-            background:linear-gradient(135deg,#f4cf4c,#b89225);
+            background:linear-gradient(135deg,#f6d354,#b89225);
             color:#111;
             display:flex;
             align-items:center;
@@ -229,28 +233,24 @@
         }
 
         /* STAT CARDS */
-        .stats-row{
-            margin-bottom:9px;
-        }
+        .stats-row{margin-bottom:10px;}
 
         .stat-card{
-            height:96px;
+            height:98px;
             position:relative;
             overflow:hidden;
-            background:linear-gradient(145deg,#121515,#0c0e0f);
+            background:linear-gradient(145deg,#131616,#0c0e0f);
             border:1px solid var(--border);
-            border-radius:9px;
+            border-radius:10px;
             padding:12px 13px;
             transition:transform .25s ease, border-color .25s ease, box-shadow .25s ease;
         }
 
         .stat-card:hover{
             transform:translateY(-3px);
-            border-color:rgba(212,175,55,.45);
-            box-shadow:0 8px 20px rgba(0,0,0,.45), 0 0 12px rgba(212,175,55,.08);
+            border-color:rgba(212,175,55,.5);
+            box-shadow:0 10px 24px rgba(0,0,0,.55), 0 0 14px rgba(212,175,55,.1);
         }
-
-        .stat-card:after{display:none;}
 
         .stat-card-habits{color:#d4af37}
         .stat-card-completed{color:#42d98a}
@@ -261,9 +261,9 @@
             position:absolute;
             left:13px;
             bottom:8px;
-            max-width:60%;
-            color:#707777;
-            font-size:7px;
+            max-width:58%;
+            color:#7b8282;
+            font-size:7.5px;
             line-height:1.2;
             z-index:2;
         }
@@ -275,29 +275,11 @@
             width:48%;
             height:52px;
             z-index:1;
-            opacity:1;
         }
 
-        .stat-chart{
-            width:100%;
-            height:100%;
-            display:block;
-            overflow:visible;
-        }
-
-        .stat-chart .chart-grid{
-            stroke:#2a2f2f;
-            stroke-width:1;
-            stroke-dasharray:2 4;
-            opacity:.65;
-        }
-
-        .stat-chart .chart-area{
-            fill:url(#habitsGradient);
-            opacity:.75;
-            transition:d .6s ease;
-        }
-
+        .stat-chart{width:100%;height:100%;display:block;overflow:visible;}
+        .stat-chart .chart-grid{stroke:#2a2f2f;stroke-width:1;stroke-dasharray:2 4;opacity:.65;}
+        .stat-chart .chart-area{fill:url(#habitsGradient);opacity:.78;transition:d .6s ease;}
         .stat-card-completed .chart-area{fill:url(#completedGradient);}
         .stat-card-streak .chart-area{fill:url(#streakGradient);}
         .stat-card-progress .chart-area{fill:url(#progressGradient);}
@@ -309,113 +291,17 @@
             stroke-linecap:round;
             stroke-linejoin:round;
             stroke-dasharray:320;
-            stroke-dashoffset:0;
-            animation:drawLine 1.1s ease-out forwards;
+            animation:drawLine 1s ease-out forwards;
             filter:drop-shadow(0 0 4px currentColor);
-            transition:all .6s ease;
         }
 
         .stat-chart .chart-dot{
-            r:3.4;
+            r:3.5;
             fill:currentColor;
             stroke:#0e1010;
             stroke-width:2;
-            transform-box:fill-box;
-            transform-origin:center;
-            animation:popDot .6s ease-out forwards;
-            filter:drop-shadow(0 0 5px currentColor);
-            transition:cx .6s ease, cy .6s ease;
+            filter:drop-shadow(0 0 6px currentColor);
         }
-
-        .goal-modal-header .modal-title{
-            display:flex;
-            align-items:center;
-            gap:8px;
-        }
-
-        .goal-modal-header .modal-title i{color:var(--gold);}
-        .goal-modal-subtitle{
-            color:#747a7a;
-            font-size:9px;
-            margin-top:3px;
-        }
-
-        .goal-guide{
-            display:flex;
-            gap:10px;
-            align-items:flex-start;
-            padding:11px;
-            margin-bottom:10px;
-            border:1px solid #31516b;
-            background:linear-gradient(145deg,#101c25,#11191e);
-            border-radius:8px;
-        }
-
-        .goal-guide-icon{
-            width:28px;
-            height:28px;
-            flex:0 0 28px;
-            display:flex;
-            align-items:center;
-            justify-content:center;
-            border-radius:7px;
-            color:#f5c93d;
-            background:#211d0a;
-        }
-
-        .goal-guide strong{
-            display:block;
-            color:#e9eeee;
-            font-size:10px;
-            margin-bottom:3px;
-        }
-
-        .goal-guide span{
-            display:block;
-            color:#7f9aae;
-            font-size:8px;
-            line-height:1.45;
-        }
-
-        .goal-example-row{
-            display:flex;
-            gap:6px;
-            flex-wrap:wrap;
-            margin-bottom:12px;
-        }
-
-        .goal-example{
-            border:1px solid #343939;
-            background:#171a1a;
-            color:#9ea4a4;
-            border-radius:6px;
-            padding:6px 8px;
-            font-size:8px;
-            cursor:pointer;
-            transition:all .2s ease;
-        }
-
-        .goal-example:hover{
-            border-color:var(--gold);
-            color:#f4cf4c;
-            background:#1d1d14;
-        }
-
-        .field-hint,.goal-target-help{
-            color:#666d6d;
-            font-size:8px;
-            margin-top:4px;
-        }
-
-        .goal-target-help{
-            display:flex;
-            gap:4px;
-            align-items:center;
-            margin:0 0 5px;
-        }
-
-        .goal-target-help i{color:var(--gold);}
-        .form-label span{color:#666d6d;font-weight:500;}
 
         .stat-icon{
             width:29px;
@@ -427,11 +313,6 @@
             background:#201b09;
             font-size:13px;
             margin-bottom:5px;
-            transition:transform .25s ease;
-        }
-
-        .stat-card:hover .stat-icon{
-            transform:scale(1.1) rotate(-4deg);
         }
 
         .stat-number{
@@ -442,71 +323,45 @@
         }
 
         .stat-label{
-            color:#858989;
+            color:#8a8f8f;
             font-size:9px;
             margin-top:4px;
         }
 
         /* CARDS */
         .dashboard-card{
-            background:linear-gradient(145deg,#101313,#0d0f10);
+            background:linear-gradient(145deg,#111414,#0d0f10);
             border:1px solid var(--border);
-            border-radius:9px;
-            transition:border-color .25s ease;
+            border-radius:10px;
+            transition:border-color .25s ease, box-shadow .25s ease;
         }
 
         .dashboard-card:hover{
-            border-color:#383d3d;
+            border-color:#3a3f3f;
         }
 
-        /* MIDDLE */
-        .middle-row{
-            margin-bottom:9px;
-        }
-
-        .habits-card{
-            min-height:284px;
-            padding:14px;
-        }
-
-        .quick-card{
-            min-height:284px;
-            padding:14px;
-        }
+        .middle-row{margin-bottom:10px;}
+        .habits-card,.quick-card{min-height:284px;padding:15px;}
 
         .section-head{
             display:flex;
             justify-content:space-between;
             align-items:flex-start;
             margin-bottom:11px;
+            gap:8px;
         }
 
-        .section-title{
-            font-size:13px;
-            font-weight:800;
-        }
+        .section-title{font-size:13.5px;font-weight:800;}
+        .section-title i{color:var(--gold);margin-right:7px;}
+        .section-subtitle{color:#7c8282;font-size:8.5px;margin-top:3px;}
 
-        .section-title i{
-            color:var(--gold);
-            margin-right:7px;
-        }
-
-        .section-subtitle{
-            color:#777;
-            font-size:8px;
-            margin-top:3px;
-        }
-
-        .action-buttons{
-            display:flex;
-            gap:6px;
-        }
+        .action-buttons{display:flex;gap:6px;}
 
         .gold-btn{
             border:0;
-            background:linear-gradient(135deg,#e4c149,#c89f28);
+            background:linear-gradient(135deg,#f0ce56,#c89f28);
             color:#101010;
-            border-radius:6px;
+            border-radius:7px;
             padding:8px 12px;
             font-size:10px;
             font-weight:900;
@@ -519,42 +374,31 @@
             filter:brightness(1.08);
             color:#101010;
             transform:translateY(-1px);
-            box-shadow:0 4px 12px rgba(212,175,55,.28);
-        }
-
-        .gold-btn:active{
-            transform:translateY(0);
+            box-shadow:0 4px 14px rgba(212,175,55,.32);
         }
 
         /* FILTERS */
-        .filters{
-            display:flex;
-            gap:5px;
-            margin-bottom:9px;
-        }
+        .filters{display:flex;gap:5px;margin-bottom:10px;flex-wrap:wrap;}
 
         .filter{
             border:1px solid #313535;
             background:#161919;
             color:#a5a9a9;
             border-radius:14px;
-            padding:5px 10px;
-            font-size:8px;
+            padding:5px 11px;
+            font-size:8.5px;
             cursor:pointer;
             transition:all .2s ease;
         }
 
-        .filter:hover{
-            border-color:#5a5027;
-            color:#e4e4e4;
-        }
+        .filter:hover{border-color:#5a5027;color:#fff;}
 
         .filter.active{
             background:#f0c93e;
             border-color:#f0c93e;
             color:#171717;
             font-weight:800;
-            box-shadow:0 0 10px rgba(240,201,62,.25);
+            box-shadow:0 0 10px rgba(240,201,62,.28);
         }
 
         .filter.completed{color:#62d587}
@@ -562,12 +406,12 @@
         .filter.overdue{color:#e45159}
         .filter.overdue.active{color:#171717}
 
-        /* HABIT */
+        /* HABIT ROWS */
         #habitList{
             min-height:181px;
             display:flex;
             flex-direction:column;
-            gap:6px;
+            gap:7px;
         }
 
         .habit-row{
@@ -577,9 +421,9 @@
             gap:8px;
             background:#171a1a;
             border:1px solid #282d2d;
-            border-radius:6px;
-            padding:7px 9px;
-            min-height:50px;
+            border-radius:8px;
+            padding:8px 10px;
+            min-height:52px;
             opacity:0;
             animation:fadeSlideUp .38s ease forwards;
             transition:transform .2s ease, border-color .2s ease, background .2s ease;
@@ -587,14 +431,19 @@
 
         .habit-row:hover{
             transform:translateX(3px);
-            border-color:#4b411e;
-            background:#1b1e1e;
+            border-color:#5b4d1c;
+            background:#1b1f1f;
+        }
+
+        .habit-row.is-done{
+            border-color:rgba(212,175,55,.35);
+            background:linear-gradient(90deg, rgba(212,175,55,.07), #171a1a);
         }
 
         .habit-check{
-            width:22px;
-            height:22px;
-            border:1px solid #5b6060;
+            width:24px;
+            height:24px;
+            border:1.5px solid #6b7070;
             border-radius:50%;
             background:transparent;
             color:transparent;
@@ -607,97 +456,62 @@
 
         .habit-check:hover{
             border-color:var(--gold);
-            transform:scale(1.1);
+            transform:scale(1.12);
         }
 
         .habit-check.completed{
             color:#111;
             background:var(--gold);
             border-color:var(--gold);
-            box-shadow:0 0 8px rgba(212,175,55,.4);
+            box-shadow:0 0 10px rgba(212,175,55,.45);
         }
 
-        .habit-name.completed{
-            text-decoration:line-through;
-            color:#888;
-        }
-
-        .habit-icon-bi-person-walking,
-        .habit-icon-bi-person-running,
-        .habit-icon-bi-bicycle{color:#65d27d;background:#17261c;}
-
-        .habit-icon-bi-book-fill,
-        .habit-icon-bi-mortarboard-fill,
-        .habit-icon-bi-code-slash{color:#69b7ff;background:#162331;}
-
-        .habit-icon-bi-moon-stars-fill,
-        .habit-icon-bi-brightness-high-fill,
-        .habit-icon-bi-stars{color:#c8a8ff;background:#211b2d;}
-
-        .habit-icon-bi-heart-pulse-fill,
-        .habit-icon-bi-capsule{color:#ff7180;background:#2a171a;}
-
-        .habit-icon-bi-briefcase-fill,
-        .habit-icon-bi-wallet2{color:#d4af37;background:#28220e;}
-
-        .habit-icon-bi-egg-fried,
-        .habit-icon-bi-apple,
-        .habit-icon-bi-cup-hot-fill{color:#f1a04a;background:#2a1d12;}
-
-        .habit-icon-bi-droplet-fill,
-        .habit-icon-bi-water{color:#58d9f4;background:#162b31;}
+        .habit-name{font-size:11px;font-weight:800;display:flex;align-items:center;}
+        .habit-name.completed{text-decoration:line-through;color:#8e9494;}
+        .habit-meta{color:#808686;font-size:8px;margin-top:3px;}
 
         .habit-icon{
-            width:30px;
-            height:30px;
+            width:28px;
+            height:28px;
             display:inline-flex;
             align-items:center;
             justify-content:center;
             border-radius:50%;
             background:#29383c;
             color:#62d9f2;
-            margin-right:7px;
-            font-size:14px;
+            margin-right:8px;
+            font-size:13px;
+            flex-shrink:0;
         }
 
-        .habit-name{
-            font-size:10px;
-            font-weight:800;
-            transition:color .2s ease;
-        }
+        .habit-icon-bi-person-walking,.habit-icon-bi-person-running,.habit-icon-bi-bicycle{color:#65d27d;background:#17261c;}
+        .habit-icon-bi-book-fill,.habit-icon-bi-mortarboard-fill,.habit-icon-bi-code-slash{color:#69b7ff;background:#162331;}
+        .habit-icon-bi-moon-stars-fill,.habit-icon-bi-brightness-high-fill,.habit-icon-bi-stars{color:#c8a8ff;background:#211b2d;}
+        .habit-icon-bi-heart-pulse-fill,.habit-icon-bi-capsule{color:#ff7180;background:#2a171a;}
+        .habit-icon-bi-briefcase-fill,.habit-icon-bi-wallet2{color:#d4af37;background:#28220e;}
+        .habit-icon-bi-egg-fried,.habit-icon-bi-apple,.habit-icon-bi-cup-hot-fill{color:#f1a04a;background:#2a1d12;}
+        .habit-icon-bi-droplet-fill,.habit-icon-bi-water{color:#58d9f4;background:#162b31;}
 
-        .habit-meta{
-            color:#777;
-            font-size:7px;
-            margin-top:3px;
-        }
-
-        .habit-actions{
-            display:flex;
-            gap:5px;
-        }
+        .habit-actions{display:flex;gap:5px;}
 
         .habit-action{
-            width:28px;
-            height:28px;
+            width:29px;
+            height:29px;
             display:flex;
             align-items:center;
             justify-content:center;
             background:transparent;
-            border-radius:5px;
+            border-radius:6px;
             padding:0;
             cursor:pointer;
             transition:transform .18s ease, background .18s ease;
         }
 
         .habit-action.complete{border:1px solid var(--gold);color:var(--gold);}
+        .habit-action.complete.is-done{background:var(--gold);color:#111;}
         .habit-action.edit{border:1px solid var(--green);color:var(--green);}
         .habit-action.delete{border:1px solid var(--red);color:var(--red);}
-
-        .habit-action:hover{
-            transform:scale(1.08);
-            background:rgba(255,255,255,.04);
-        }
+        .habit-action:hover{transform:scale(1.08);}
 
         .habit-empty{
             height:164px;
@@ -705,43 +519,27 @@
             align-items:center;
             justify-content:center;
             flex-direction:column;
-            color:#707575;
+            color:#7c8282;
             text-align:center;
         }
 
-        .habit-empty i{
-            font-size:35px;
-            color:#555b5b;
-            margin-bottom:7px;
-        }
-
-        .habit-empty strong{
-            font-size:10px;
-            color:#c7c9c9;
-        }
-
-        .habit-empty span{
-            font-size:8px;
-            margin-top:4px;
-        }
+        .habit-empty i{font-size:35px;color:#555b5b;margin-bottom:7px;}
+        .habit-empty strong{font-size:10.5px;color:#d0d3d3;}
+        .habit-empty span{font-size:8.5px;margin-top:4px;}
 
         /* QUICK ACTIONS */
-        .quick-list{
-            display:flex;
-            flex-direction:column;
-            gap:6px;
-        }
+        .quick-list{display:flex;flex-direction:column;gap:6px;}
 
         .quick-action{
-            min-height:38px;
+            min-height:39px;
             display:grid;
             grid-template-columns:28px 1fr 12px;
             align-items:center;
             gap:8px;
-            padding:5px 7px;
+            padding:5px 8px;
             background:#171a1a;
             border:1px solid #282d2d;
-            border-radius:6px;
+            border-radius:7px;
             color:#ddd;
             transition:all .22s ease;
         }
@@ -749,14 +547,14 @@
         .quick-action:hover{
             color:#fff;
             border-color:#6e5b1e;
-            background:#1c1f1e;
+            background:#1d2020;
             transform:translateX(3px);
         }
 
         .quick-icon{
-            width:25px;
-            height:25px;
-            border-radius:5px;
+            width:26px;
+            height:26px;
+            border-radius:6px;
             display:flex;
             align-items:center;
             justify-content:center;
@@ -765,85 +563,36 @@
             font-size:11px;
         }
 
-        .quick-action strong{
-            display:block;
-            font-size:8px;
-        }
+        .quick-action strong{display:block;font-size:8.5px;}
+        .quick-action small{display:block;color:#7a8080;font-size:7px;margin-top:2px;}
+        .quick-arrow{color:var(--gold);font-size:8.5px;}
 
-        .quick-action small{
-            display:block;
-            color:#707575;
-            font-size:6.5px;
-            margin-top:2px;
-        }
-
-        .quick-arrow{
-            color:var(--gold);
-            font-size:8px;
-            transition:transform .22s ease;
-        }
-
-        .quick-action:hover .quick-arrow{
-            transform:translateX(2px);
-        }
-
-        /* BOTTOM & ANALYTICS CHART */
-        .bottom-row{
-            margin-bottom:9px;
-        }
-
-        .bottom-card{
-            min-height:94px;
-            padding:13px 14px;
-        }
-
-        .bottom-title{
-            font-size:11px;
-            font-weight:800;
-        }
-
-        .bottom-title i{
-            color:var(--gold);
-            margin-right:7px;
-        }
-
-        .bottom-subtitle{
-            color:#707575;
-            font-size:7px;
-            margin-top:2px;
-            margin-bottom:12px;
-        }
+        /* BOTTOM & ANALYTICS */
+        .bottom-row{margin-bottom:10px;}
+        .bottom-card{min-height:98px;padding:14px 15px;}
+        .bottom-title{font-size:11.5px;font-weight:800;}
+        .bottom-title i{color:var(--gold);margin-right:7px;}
+        .bottom-subtitle{color:#7c8282;font-size:7.5px;margin-top:2px;margin-bottom:12px;}
 
         .completion-row{
             display:flex;
             justify-content:space-between;
             color:#a5a9a9;
-            font-size:8px;
+            font-size:8.5px;
             margin-bottom:6px;
         }
 
-        .completion-row span:last-child{
-            color:var(--gold);
-            font-weight:800;
-        }
+        .completion-row span:last-child{color:var(--gold);font-weight:800;}
 
-        .progress{
-            height:8px;
-            background:#292d2d;
-            border-radius:5px;
-            overflow:hidden;
-        }
-
+        .progress{height:9px;background:#252929;border-radius:6px;overflow:hidden;}
         .progress-bar{
-            background:linear-gradient(90deg,#b89225,#f4cf4c,#d4af37);
+            background:linear-gradient(90deg,#b89225,#f6d354,#d4af37);
             background-size:200% 100%;
             animation:shimmerBar 2.8s linear infinite;
             transition:width .7s cubic-bezier(.22,1,.36,1);
         }
 
-        .analytics-card{
-            padding:14px;
-        }
+        .analytics-card{padding:15px;height:100%;}
 
         .analytics-header{
             display:flex;
@@ -856,130 +605,144 @@
 
         .analytics-badge{
             background:#201b09;
-            border:1px solid #4e3f14;
-            color:var(--gold);
-            font-size:8px;
+            border:1px solid #594716;
+            color:var(--gold-bright);
+            font-size:8.5px;
             font-weight:700;
-            padding:4px 9px;
+            padding:4px 10px;
             border-radius:12px;
         }
 
         .main-chart-container{
             position:relative;
-            height:190px;
+            height:215px;
             width:100%;
         }
 
-        .activity-list{
-            display:flex;
-            flex-direction:column;
-            gap:6px;
-            margin-top:8px;
-        }
+        .activity-list{display:flex;flex-direction:column;gap:6px;margin-top:8px;}
 
         .activity-item{
             display:flex;
             align-items:center;
+            justify-content:space-between;
             gap:8px;
             background:#161919;
             border:1px solid #262a2a;
             border-radius:6px;
-            padding:6px 8px;
+            padding:6px 9px;
         }
 
-        .activity-item i{
-            color:var(--gold);
-            font-size:11px;
-        }
+        .activity-item i{color:var(--gold);font-size:11px;}
+        .activity-item span{font-size:8.5px;color:#e0e4e4;}
+        .activity-badge{font-size:7px;color:#42d98a;background:#13241b;padding:2px 6px;border-radius:8px;}
 
-        .activity-item span{
-            font-size:8px;
-            color:#d8dcdc;
-        }
-
-        .activity-empty{
-            display:flex;
-            align-items:center;
-            gap:9px;
-            margin-top:14px;
-        }
-
+        .activity-empty{display:flex;align-items:center;gap:9px;margin-top:10px;}
         .activity-icon{
-            width:27px;
-            height:27px;
-            border:1px solid #343939;
-            border-radius:5px;
-            display:flex;
-            align-items:center;
-            justify-content:center;
-            color:#777;
+            width:27px;height:27px;border:1px solid #343939;border-radius:5px;
+            display:flex;align-items:center;justify-content:center;color:#777;
         }
+        .activity-title{font-size:8.5px;color:#bbb;}
+        .activity-subtitle{font-size:7px;color:#6c7272;margin-top:2px;}
 
-        .activity-title{
-            font-size:8px;
-            color:#bbb;
-        }
-
-        .activity-subtitle{
-            font-size:6.5px;
-            color:#606565;
-            margin-top:3px;
-        }
-
-        /* MODAL */
+        /* MODALS & READABLE PLACEHOLDERS */
         .modal-content{
-            background:#101313;
+            background:#111414;
             color:#fff;
-            border:1px solid #343939;
-            border-radius:10px;
+            border:1px solid #3a3f3f;
+            border-radius:12px;
+            box-shadow:0 24px 60px rgba(0,0,0,.75);
         }
 
-        .modal-header,.modal-footer{
-            border-color:#292d2d;
-        }
+        .modal-header,.modal-footer{border-color:#292d2d;}
 
-        .form-label{
-            color:#aaa;
-            font-size:11px;
-            font-weight:700;
-        }
+        .form-label{color:#ccc;font-size:11px;font-weight:700;}
 
         .form-control,.form-select{
-            background:#171a1a;
-            border:1px solid #343939;
-            color:#fff;
-            font-size:11px;
+            background:#181b1b;
+            border:1px solid #383e3e;
+            color:#ffffff;
+            font-size:11.5px;
+        }
+
+        .form-control::placeholder,
+        textarea::placeholder{
+            color:#8c9393 !important;
+            opacity:1 !important;
         }
 
         .form-control:focus,.form-select:focus{
-            background:#171a1a;
+            background:#181b1b;
             color:#fff;
             border-color:var(--gold);
-            box-shadow:0 0 0 .15rem rgba(212,175,55,.12);
+            box-shadow:0 0 0 .18rem rgba(212,175,55,.16);
         }
 
-        .form-select option{background:#171a1a;}
+        .form-select option{background:#181b1b;color:#fff;}
         .btn-close{filter:invert(1);}
 
-        /* RESPONSIVE */
+        .goal-modal-header .modal-title{display:flex;align-items:center;gap:8px;}
+        .goal-modal-header .modal-title i{color:var(--gold);}
+        .goal-modal-subtitle{color:#8c9393;font-size:9px;margin-top:3px;}
+
+        .goal-guide{
+            display:flex;gap:10px;align-items:flex-start;padding:11px;margin-bottom:10px;
+            border:1px solid #31516b;background:linear-gradient(145deg,#101c25,#11191e);border-radius:8px;
+        }
+        .goal-guide-icon{
+            width:28px;height:28px;flex:0 0 28px;display:flex;align-items:center;justify-content:center;
+            border-radius:7px;color:#f5c93d;background:#211d0a;
+        }
+        .goal-guide strong{display:block;color:#e9eeee;font-size:10px;margin-bottom:3px;}
+        .goal-guide span{display:block;color:#8fa8bc;font-size:8.5px;line-height:1.45;}
+
+        .goal-example-row{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px;}
+        .goal-example{
+            border:1px solid #343939;background:#171a1a;color:#b2b8b8;border-radius:6px;
+            padding:6px 8px;font-size:8.5px;cursor:pointer;transition:all .2s ease;
+        }
+        .goal-example:hover{border-color:var(--gold);color:#f4cf4c;background:#1d1d14;}
+        .field-hint,.goal-target-help{color:#838a8a;font-size:8.5px;margin-top:4px;}
+        .goal-target-help{display:flex;gap:4px;align-items:center;margin:0 0 5px;}
+        .goal-target-help i{color:var(--gold);}
+        .form-label span{color:#838a8a;font-weight:500;}
+
+        /* TOAST NOTIFICATION */
+        .hf-toast{
+            position:fixed;
+            right:18px;
+            bottom:18px;
+            background:#141817;
+            border:1px solid var(--gold);
+            color:#f4f4f4;
+            padding:10px 14px;
+            border-radius:8px;
+            font-size:11px;
+            font-weight:700;
+            display:flex;
+            align-items:center;
+            gap:8px;
+            box-shadow:0 12px 30px rgba(0,0,0,.6);
+            z-index:3000;
+            opacity:0;
+            transform:translateY(12px);
+            pointer-events:none;
+            transition:all .25s ease;
+        }
+        .hf-toast.show{opacity:1;transform:translateY(0);}
+        .hf-toast i{color:var(--gold);font-size:14px;}
+
         @media(max-width:900px){
-            .sidebar{width:130px}
-            .main{margin-left:130px}
+            .sidebar{width:135px}
+            .main{margin-left:135px}
             .welcome{font-size:20px}
         }
 
         @media(max-width:700px){
-            .sidebar{
-                position:relative;
-                width:100%;
-                height:auto;
-                min-height:auto;
-            }
-
+            .sidebar{position:relative;width:100%;height:auto;min-height:auto;}
             .sidebar-quote{display:none}
             .main{margin-left:0;padding:12px}
             .topbar{height:auto}
-            .user-box{display:none}
+            .user-box,.live-pill{display:none}
             .action-buttons{width:100%}
             .action-buttons .gold-btn{flex:1}
             .habit-row{grid-template-columns:32px 1fr}
@@ -992,56 +755,38 @@
 
 <!-- SIDEBAR -->
 <aside class="sidebar">
-
     <div class="brand">
         <i class="bi bi-lightning-fill"></i> HabitForge
     </div>
 
     <a href="index.html" class="nav-link active">
-        <i class="bi bi-ui-checks-grid"></i>
-        Dashboard
+        <i class="bi bi-ui-checks-grid"></i> Dashboard
     </a>
-
     <a href="habits.html" class="nav-link">
-        <i class="bi bi-check2-square"></i>
-        My Habits
+        <i class="bi bi-check2-square"></i> My Habits
     </a>
-
     <a href="goals.html" class="nav-link">
-        <i class="bi bi-bullseye"></i>
-        Goals
+        <i class="bi bi-bullseye"></i> Goals
     </a>
-
     <a href="tracking.html" class="nav-link">
-        <i class="bi bi-bar-chart-fill"></i>
-        Tracking
+        <i class="bi bi-bar-chart-fill"></i> Tracking
     </a>
-
     <a href="calendar.html" class="nav-link">
-        <i class="bi bi-calendar3"></i>
-        Calendar
+        <i class="bi bi-calendar3"></i> Calendar
     </a>
-
     <a href="profile.html" class="nav-link">
-        <i class="bi bi-person"></i>
-        Profile
+        <i class="bi bi-person"></i> Profile
     </a>
-
     <a href="#" class="nav-link" id="helpButton">
-        <i class="bi bi-question-circle"></i>
-        Help
+        <i class="bi bi-question-circle"></i> Help
     </a>
-
     <a href="#" class="nav-link" id="logoutBtn">
-        <i class="bi bi-box-arrow-right"></i>
-        Logout
+        <i class="bi bi-box-arrow-right"></i> Logout
     </a>
 
     <div class="sidebar-quote">
-        “Small steps<br>
-        make big changes.”
+        “Small steps<br>make big changes.”
     </div>
-
 </aside>
 
 
@@ -1049,41 +794,34 @@
 
     <!-- HEADER -->
     <div class="topbar animate-in">
-
         <div>
             <div class="welcome">
-                Welcome, <span class="gold" id="userName">Admin2</span>
+                Welcome, <span class="gold" id="userName">User</span>
             </div>
-
             <div class="tagline">
                 Stay consistent. Build your future.
             </div>
         </div>
 
-        <div class="user-box">
-
-            <div>
-                <div class="user-email" id="userEmail">
-                    admin2@gmail.com
-                </div>
-
-                <div class="user-role">
-                    HabitForge Member
-                </div>
+        <div class="top-right">
+            <div class="live-pill">
+                <span class="live-dot"></span>
+                <span>MongoDB Synced</span>
             </div>
 
-            <div class="avatar" id="avatar">
-                A
+            <div class="user-box">
+                <div>
+                    <div class="user-email" id="userEmail">user@gmail.com</div>
+                    <div class="user-role">HabitForge Member</div>
+                </div>
+                <div class="avatar" id="avatar">U</div>
             </div>
-
         </div>
-
     </div>
 
 
     <!-- STATS -->
     <div class="row g-2 stats-row">
-
         <div class="col-6 col-xl-3 animate-in delay-1">
             <div class="stat-card stat-card-habits">
                 <div class="stat-icon"><i class="bi bi-list-check"></i></div>
@@ -1092,8 +830,7 @@
                 <div class="stat-trend" id="totalHabitsTrend">Active habits in your routine</div>
 
                 <div class="stat-chart-wrap">
-                    <svg class="stat-chart" id="totalHabitsChart" viewBox="0 0 180 72"
-                         preserveAspectRatio="none" aria-hidden="true">
+                    <svg class="stat-chart" id="totalHabitsChart" viewBox="0 0 180 72" preserveAspectRatio="none">
                         <defs>
                             <linearGradient id="habitsGradient" x1="0" y1="0" x2="0" y2="1">
                                 <stop offset="0%" stop-opacity=".34"></stop>
@@ -1117,8 +854,7 @@
                 <div class="stat-trend" id="completedTodayTrend">0% of habits completed</div>
 
                 <div class="stat-chart-wrap">
-                    <svg class="stat-chart" id="completedTodayChart" viewBox="0 0 180 72"
-                         preserveAspectRatio="none" aria-hidden="true">
+                    <svg class="stat-chart" id="completedTodayChart" viewBox="0 0 180 72" preserveAspectRatio="none">
                         <defs>
                             <linearGradient id="completedGradient" x1="0" y1="0" x2="0" y2="1">
                                 <stop offset="0%" stop-opacity=".34"></stop>
@@ -1142,8 +878,7 @@
                 <div class="stat-trend" id="currentStreakTrend">Complete all habits to build your streak</div>
 
                 <div class="stat-chart-wrap">
-                    <svg class="stat-chart" id="currentStreakChart" viewBox="0 0 180 72"
-                         preserveAspectRatio="none" aria-hidden="true">
+                    <svg class="stat-chart" id="currentStreakChart" viewBox="0 0 180 72" preserveAspectRatio="none">
                         <defs>
                             <linearGradient id="streakGradient" x1="0" y1="0" x2="0" y2="1">
                                 <stop offset="0%" stop-opacity=".34"></stop>
@@ -1167,8 +902,7 @@
                 <div class="stat-trend" id="todayProgressTrend">Compared with yesterday</div>
 
                 <div class="stat-chart-wrap">
-                    <svg class="stat-chart" id="todayProgressChart" viewBox="0 0 180 72"
-                         preserveAspectRatio="none" aria-hidden="true">
+                    <svg class="stat-chart" id="todayProgressChart" viewBox="0 0 180 72" preserveAspectRatio="none">
                         <defs>
                             <linearGradient id="progressGradient" x1="0" y1="0" x2="0" y2="1">
                                 <stop offset="0%" stop-opacity=".34"></stop>
@@ -1183,190 +917,91 @@
                 </div>
             </div>
         </div>
-
     </div>
 
 
     <!-- MIDDLE -->
     <div class="row g-2 middle-row animate-in delay-5">
-
-        <!-- HABITS -->
         <div class="col-xl-8">
-
             <section class="dashboard-card habits-card">
-
                 <div class="section-head">
-
                     <div>
                         <div class="section-title">
-                            <i class="bi bi-calendar3"></i>
-                            Today's Habits
+                            <i class="bi bi-calendar3"></i> Today's Habits
                         </div>
-
                         <div class="section-subtitle">
                             Complete your daily tasks and stay consistent.
                         </div>
                     </div>
 
                     <div class="action-buttons">
-
-                        <button
-                            type="button"
-                            class="gold-btn"
-                            data-bs-toggle="modal"
-                            data-bs-target="#goalModal"
-                            id="addGoalButton"
-                        >
-                            <i class="bi bi-bullseye"></i>
-                            Add Goal
+                        <button type="button" class="gold-btn" data-bs-toggle="modal" data-bs-target="#goalModal" id="addGoalButton">
+                            <i class="bi bi-bullseye"></i> Add Goal
                         </button>
-
-                        <button
-                            class="gold-btn"
-                            data-bs-toggle="modal"
-                            data-bs-target="#habitModal"
-                            id="addHabitButton"
-                        >
-                            <i class="bi bi-plus-lg"></i>
-                            Add Habit
+                        <button class="gold-btn" data-bs-toggle="modal" data-bs-target="#habitModal" id="addHabitButton">
+                            <i class="bi bi-plus-lg"></i> Add Habit
                         </button>
-
                     </div>
-
                 </div>
-
 
                 <div class="filters">
-
-                    <button class="filter active" data-filter="all">
-                        All
-                    </button>
-
-                    <button class="filter" data-filter="todo">
-                        <i class="bi bi-circle-fill"></i>
-                        To Do
-                    </button>
-
-                    <button class="filter completed" data-filter="completed">
-                        <i class="bi bi-check-circle"></i>
-                        Completed
-                    </button>
-
-                    <button class="filter overdue" data-filter="overdue">
-                        <i class="bi bi-circle"></i>
-                        Overdue
-                    </button>
-
+                    <button class="filter active" data-filter="all">All</button>
+                    <button class="filter" data-filter="todo"><i class="bi bi-circle-fill"></i> To Do</button>
+                    <button class="filter completed" data-filter="completed"><i class="bi bi-check-circle"></i> Completed</button>
+                    <button class="filter overdue" data-filter="overdue"><i class="bi bi-circle"></i> Overdue</button>
                 </div>
-
 
                 <div id="habitList"></div>
-
             </section>
-
         </div>
 
-
-        <!-- QUICK ACTIONS -->
         <div class="col-xl-4">
-
             <section class="dashboard-card quick-card">
-
                 <div class="section-title">
-                    <i class="bi bi-lightning-fill"></i>
-                    Quick Actions
+                    <i class="bi bi-lightning-fill"></i> Quick Actions
                 </div>
-
-                <div class="section-subtitle mb-3">
-                    Jump into your workspace.
-                </div>
-
+                <div class="section-subtitle mb-3">Jump into your workspace.</div>
 
                 <div class="quick-list">
-
                     <a href="habits.html" class="quick-action">
-                        <span class="quick-icon">
-                            <i class="bi bi-list-check"></i>
-                        </span>
-                        <span>
-                            <strong>Manage Habits</strong>
-                            <small>View and organize habits</small>
-                        </span>
+                        <span class="quick-icon"><i class="bi bi-list-check"></i></span>
+                        <span><strong>Manage Habits</strong><small>View and organize habits</small></span>
                         <i class="bi bi-chevron-right quick-arrow"></i>
                     </a>
-
-
                     <a href="goals.html" class="quick-action">
-                        <span class="quick-icon">
-                            <i class="bi bi-bullseye"></i>
-                        </span>
-                        <span>
-                            <strong>Manage Goals</strong>
-                            <small>Track your objectives</small>
-                        </span>
+                        <span class="quick-icon"><i class="bi bi-bullseye"></i></span>
+                        <span><strong>Manage Goals</strong><small>Track your objectives</small></span>
                         <i class="bi bi-chevron-right quick-arrow"></i>
                     </a>
-
-
                     <a href="tracking.html" class="quick-action">
-                        <span class="quick-icon">
-                            <i class="bi bi-graph-up"></i>
-                        </span>
-                        <span>
-                            <strong>View Analytics</strong>
-                            <small>See your progress</small>
-                        </span>
+                        <span class="quick-icon"><i class="bi bi-graph-up"></i></span>
+                        <span><strong>View Analytics</strong><small>See your progress</small></span>
                         <i class="bi bi-chevron-right quick-arrow"></i>
                     </a>
-
-
                     <a href="calendar.html" class="quick-action">
-                        <span class="quick-icon">
-                            <i class="bi bi-calendar3"></i>
-                        </span>
-                        <span>
-                            <strong>Open Calendar</strong>
-                            <small>Review your schedule</small>
-                        </span>
+                        <span class="quick-icon"><i class="bi bi-calendar3"></i></span>
+                        <span><strong>Open Calendar</strong><small>Review your schedule</small></span>
                         <i class="bi bi-chevron-right quick-arrow"></i>
                     </a>
-
-
                     <a href="profile.html" class="quick-action">
-                        <span class="quick-icon">
-                            <i class="bi bi-person"></i>
-                        </span>
-                        <span>
-                            <strong>Account Settings</strong>
-                            <small>Manage your profile</small>
-                        </span>
+                        <span class="quick-icon"><i class="bi bi-person"></i></span>
+                        <span><strong>Account Settings</strong><small>Manage your profile</small></span>
                         <i class="bi bi-chevron-right quick-arrow"></i>
                     </a>
-
                 </div>
-
             </section>
-
         </div>
-
     </div>
 
 
     <!-- BOTTOM -->
     <div class="row g-2 bottom-row animate-in delay-6">
-
         <div class="col-xl-7">
-
             <section class="dashboard-card bottom-card">
-
                 <div class="bottom-title">
-                    <i class="bi bi-bar-chart-fill"></i>
-                    Today's Overall Progress
+                    <i class="bi bi-bar-chart-fill"></i> Today's Overall Progress
                 </div>
-
-                <div class="bottom-subtitle">
-                    Track your daily completion rate.
-                </div>
+                <div class="bottom-subtitle">Track your daily completion rate.</div>
 
                 <div class="completion-row">
                     <span>Completion</span>
@@ -1374,77 +1009,46 @@
                 </div>
 
                 <div class="progress">
-                    <div
-                        class="progress-bar"
-                        id="progressBar"
-                        style="width:0%"
-                    ></div>
+                    <div class="progress-bar" id="progressBar" style="width:0%"></div>
                 </div>
-
             </section>
-
         </div>
-
 
         <div class="col-xl-5">
-
             <section class="dashboard-card bottom-card">
-
                 <div class="bottom-title">
-                    <i class="bi bi-clock-history"></i>
-                    Recent Activity
+                    <i class="bi bi-clock-history"></i> Recent Activity
                 </div>
-
-                <div class="bottom-subtitle">
-                    Your latest habit updates.
-                </div>
+                <div class="bottom-subtitle">Your latest habit updates.</div>
 
                 <div id="recentActivity">
-
                     <div class="activity-empty">
-
-                        <div class="activity-icon">
-                            <i class="bi bi-file-earmark-text"></i>
-                        </div>
-
+                        <div class="activity-icon"><i class="bi bi-file-earmark-text"></i></div>
                         <div>
-                            <div class="activity-title">
-                                No activity yet.
-                            </div>
-
-                            <div class="activity-subtitle">
-                                Complete your first habit to see activity here.
-                            </div>
+                            <div class="activity-title">No activity yet.</div>
+                            <div class="activity-subtitle">Complete your first habit to see activity here.</div>
                         </div>
-
                     </div>
-
                 </div>
-
             </section>
-
         </div>
-
     </div>
 
 
-    <!-- 7-DAY ANALYTICS GRAPH -->
+    <!-- ANALYTICS GRAPHS ROW -->
     <div class="row g-2 animate-in delay-6">
-        <div class="col-12">
+        <div class="col-xl-8">
             <section class="dashboard-card analytics-card">
                 <div class="analytics-header">
                     <div>
                         <div class="bottom-title">
-                            <i class="bi bi-graph-up-arrow"></i>
-                            7-Day Consistency & Completion Analytics
+                            <i class="bi bi-graph-up-arrow"></i> 7-Day Consistency & Completion Analytics
                         </div>
                         <div class="bottom-subtitle mb-0">
-                            Live visualization of your daily habit completion percentage over the last 7 days.
+                            Live visualization of your daily completion rate (%) and completed tasks over the last 7 days.
                         </div>
                     </div>
-                    <span class="analytics-badge" id="weeklyAvgBadge">
-                        7-Day Avg: 0%
-                    </span>
+                    <span class="analytics-badge" id="weeklyAvgBadge">7-Day Avg: 0%</span>
                 </div>
 
                 <div class="main-chart-container">
@@ -1452,9 +1056,35 @@
                 </div>
             </section>
         </div>
+
+        <div class="col-xl-4">
+            <section class="dashboard-card analytics-card">
+                <div class="analytics-header">
+                    <div>
+                        <div class="bottom-title">
+                            <i class="bi bi-pie-chart-fill"></i> Category Balance
+                        </div>
+                        <div class="bottom-subtitle mb-0">
+                            Distribution across habit categories.
+                        </div>
+                    </div>
+                </div>
+
+                <div class="main-chart-container">
+                    <canvas id="categoryDoughnutChart"></canvas>
+                </div>
+            </section>
+        </div>
     </div>
 
 </main>
+
+
+<!-- TOAST -->
+<div class="hf-toast" id="hfToast">
+    <i class="bi bi-check-circle-fill"></i>
+    <span id="hfToastText">Updated!</span>
+</div>
 
 
 <!-- ADD / EDIT HABIT MODAL -->
@@ -1471,7 +1101,7 @@
 
                 <div class="mb-3">
                     <label class="form-label">Habit Name</label>
-                    <input type="text" class="form-control" id="habitName" placeholder="e.g. Drink Water">
+                    <input type="text" class="form-control" id="habitName" placeholder="e.g. Drink Water or Skating">
                 </div>
 
                 <div class="mb-3">
@@ -1595,7 +1225,7 @@
             </div>
             <div class="modal-body">
                 <p class="text-secondary small">Use the dashboard to manage habits, goals and daily progress.</p>
-                <div class="small text-secondary">Complete habits using the check button, edit them with the pencil, and remove them with the trash button.</div>
+                <div class="small text-secondary">Complete habits using the circle or check button, edit them with the pencil, and remove them with the trash button.</div>
             </div>
         </div>
     </div>
@@ -1614,6 +1244,7 @@
     let user = null;
     let habits = [];
     let weeklyChartInstance = null;
+    let categoryChartInstance = null;
 
     try {
         user = JSON.parse(localStorage.getItem("habitforgeUser"));
@@ -1621,22 +1252,37 @@
         user = null;
     }
 
-    if (!user || !user._id) {
+    if (!user || (!user._id && !user.id)) {
         window.location.href = "login.html";
     }
 
-    /* NUMBER COUNTER ANIMATION */
+    const USER_ID = user._id || user.id;
+
+    /* LOCAL DATE FORMATTER (Matches India/Local Calendar YYYY-MM-DD) */
+    function getLocalDateString(dateObj = new Date()){
+        const y = dateObj.getFullYear();
+        const m = String(dateObj.getMonth() + 1).padStart(2, "0");
+        const d = String(dateObj.getDate()).padStart(2, "0");
+        return `${y}-${m}-${d}`;
+    }
+
+    function showToast(text){
+        const toast = document.getElementById("hfToast");
+        document.getElementById("hfToastText").textContent = text;
+        toast.classList.add("show");
+        clearTimeout(window.__toastTimer);
+        window.__toastTimer = setTimeout(() => toast.classList.remove("show"), 2600);
+    }
+
     function animateCounter(el, targetValue, suffix = ""){
         if(!el) return;
-        const duration = 550;
+        const duration = 500;
         const startTime = performance.now();
-        const startValue = 0;
 
         function update(now){
-            const elapsed = now - startTime;
-            const progress = Math.min(elapsed / duration, 1);
+            const progress = Math.min((now - startTime) / duration, 1);
             const ease = 1 - Math.pow(1 - progress, 3);
-            const current = Math.round(startValue + (targetValue - startValue) * ease);
+            const current = Math.round(targetValue * ease);
 
             if(suffix === " days"){
                 el.textContent = `${current} day${current === 1 ? "" : "s"}`;
@@ -1644,24 +1290,20 @@
                 el.textContent = `${current}${suffix}`;
             }
 
-            if(progress < 1){
-                requestAnimationFrame(update);
-            }
+            if(progress < 1) requestAnimationFrame(update);
         }
         requestAnimationFrame(update);
     }
 
-    /* USER */
     function setupUser(){
-        const name = user.name || user.username || "Admin2";
-        const email = user.email || "admin2@gmail.com";
+        const name = user.name || user.username || "User";
+        const email = user.email || "user@gmail.com";
 
         document.getElementById("userName").textContent = name;
         document.getElementById("userEmail").textContent = email;
         document.getElementById("avatar").textContent = name.charAt(0).toUpperCase();
     }
 
-    /* TARGET UNITS */
     const targetUnits = [
         "Times","Repetitions","Pages","Tasks","Steps","Sets","Exercises",
         "Items","Calories","Glasses","Litres","Millilitres","Seconds",
@@ -1681,7 +1323,6 @@
     }
     updateHabitUnits();
 
-    /* HABIT ICONS */
     function getHabitIcon(habit){
         const name = String(habit.name || habit.habitName || "").toLowerCase();
         const category = String(habit.category || "").toLowerCase();
@@ -1690,7 +1331,7 @@
             {words:["water","drink","hydration"], icon:"bi-droplet-fill"},
             {words:["walk","walking","steps","step"], icon:"bi-person-walking"},
             {words:["run","running","jog","jogging"], icon:"bi-person-running"},
-            {words:["cycle","cycling","bike","bicycle"], icon:"bi-bicycle"},
+            {words:["skate","skating","cycle","cycling","bike","bicycle"], icon:"bi-bicycle"},
             {words:["swim","swimming"], icon:"bi-water"},
             {words:["gym","workout","exercise","fitness","weight","weights"], icon:"bi-dumbbell-fill"},
             {words:["yoga"], icon:"bi-person-standing"},
@@ -1715,7 +1356,6 @@
             {words:["clean","cleaning"], icon:"bi-stars"},
             {words:["house","home"], icon:"bi-house-fill"},
             {words:["phone","screen","social"], icon:"bi-phone-fill"},
-            {words:["shower","bath"], icon:"bi-water"},
             {words:["goal","target"], icon:"bi-bullseye"}
         ];
 
@@ -1741,20 +1381,22 @@
     }
 
     /* LOAD HABITS */
-    async function loadHabits(){
+    async function loadHabits(silent = false){
         const container = document.getElementById("habitList");
-        if(!user || !user._id) return;
+        if(!USER_ID) return;
 
         try{
-            container.innerHTML = `
-                <div class="habit-empty">
-                    <i class="bi bi-hourglass-split"></i>
-                    <strong>Loading habits...</strong>
-                    <span>Fetching your habits from HabitForge.</span>
-                </div>
-            `;
+            if(!silent){
+                container.innerHTML = `
+                    <div class="habit-empty">
+                        <i class="bi bi-hourglass-split"></i>
+                        <strong>Loading habits...</strong>
+                        <span>Syncing with HabitForge database.</span>
+                    </div>
+                `;
+            }
 
-            const response = await fetch(`${API}/api/habits?userId=${encodeURIComponent(user._id)}`);
+            const response = await fetch(`${API}/api/habits?userId=${encodeURIComponent(USER_ID)}`);
             const data = await response.json();
 
             if(!response.ok){
@@ -1762,7 +1404,7 @@
             }
 
             habits = Array.isArray(data) ? data : [];
-            const today = new Date().toISOString().split("T")[0];
+            const today = getLocalDateString();
 
             habits = habits.map(habit => ({
                 ...habit,
@@ -1788,16 +1430,15 @@
             document.getElementById("todayProgress").textContent = "0%";
             document.getElementById("progressText").textContent = "0%";
             document.getElementById("progressBar").style.width = "0%";
-            renderWeeklyChart([]);
+            renderCharts([]);
         }
     }
 
-    /* DYNAMIC DASHBOARD STATS */
     function getDateKey(offset = 0){
         const date = new Date();
         date.setHours(0,0,0,0);
         date.setDate(date.getDate() + offset);
-        return date.toISOString().split("T")[0];
+        return getLocalDateString(date);
     }
 
     function getCompletedCountForDate(dateKey){
@@ -1901,11 +1542,11 @@
         }
     }
 
-    /* CHART.JS 7-DAY CONSISTENCY GRAPH */
-    function renderWeeklyChart(daily){
-        const canvas = document.getElementById("weeklyConsistencyChart");
-        if(!canvas || typeof Chart === "undefined") return;
+    /* CHART.JS GRAPHS */
+    function renderCharts(daily){
+        if(typeof Chart === "undefined") return;
 
+        const weeklyCanvas = document.getElementById("weeklyConsistencyChart");
         const labels = daily.length ? daily.map(d => d.label) : ["Mon","Tue","Wed","Thu","Fri","Sat","Sun"];
         const percentages = daily.length ? daily.map(d => d.percentage) : [0,0,0,0,0,0,0];
         const counts = daily.length ? daily.map(d => d.completed) : [0,0,0,0,0,0,0];
@@ -1915,107 +1556,134 @@
             : 0;
         document.getElementById("weeklyAvgBadge").textContent = `7-Day Avg: ${avg}%`;
 
-        const ctx = canvas.getContext("2d");
-        const goldGradient = ctx.createLinearGradient(0, 0, 0, 190);
-        goldGradient.addColorStop(0, "rgba(212, 175, 55, 0.38)");
-        goldGradient.addColorStop(1, "rgba(212, 175, 55, 0.0)");
+        if(weeklyCanvas){
+            const ctx = weeklyCanvas.getContext("2d");
+            const goldGradient = ctx.createLinearGradient(0, 0, 0, 215);
+            goldGradient.addColorStop(0, "rgba(212, 175, 55, 0.42)");
+            goldGradient.addColorStop(1, "rgba(212, 175, 55, 0.0)");
 
-        if(weeklyChartInstance){
-            weeklyChartInstance.data.labels = labels;
-            weeklyChartInstance.data.datasets[0].data = percentages;
-            weeklyChartInstance.data.datasets[1].data = counts;
-            weeklyChartInstance.update();
-            return;
+            if(weeklyChartInstance){
+                weeklyChartInstance.data.labels = labels;
+                weeklyChartInstance.data.datasets[0].data = percentages;
+                weeklyChartInstance.data.datasets[1].data = counts;
+                weeklyChartInstance.options.scales.y1.suggestedMax = Math.max(habits.length, 3);
+                weeklyChartInstance.update();
+            }else{
+                weeklyChartInstance = new Chart(ctx, {
+                    type: "line",
+                    data: {
+                        labels,
+                        datasets: [
+                            {
+                                label: "Completion Rate (%)",
+                                data: percentages,
+                                borderColor: "#d4af37",
+                                backgroundColor: goldGradient,
+                                borderWidth: 2.6,
+                                fill: true,
+                                tension: 0.38,
+                                pointBackgroundColor: "#f6d354",
+                                pointBorderColor: "#0d0f10",
+                                pointBorderWidth: 2,
+                                pointRadius: 4.5,
+                                pointHoverRadius: 6.5,
+                                yAxisID: "y"
+                            },
+                            {
+                                label: "Habits Completed",
+                                data: counts,
+                                type: "bar",
+                                backgroundColor: "rgba(66, 217, 138, 0.25)",
+                                borderColor: "#42d98a",
+                                borderWidth: 1,
+                                borderRadius: 5,
+                                barThickness: 18,
+                                yAxisID: "y1"
+                            }
+                        ]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        animation: { duration: 850, easing: "easeOutQuart" },
+                        interaction: { mode: "index", intersect: false },
+                        plugins: {
+                            legend: { labels: { color: "#b2b6b6", font: { size: 10 } } },
+                            tooltip: {
+                                backgroundColor: "#141717",
+                                titleColor: "#f6d354",
+                                bodyColor: "#f4f4f4",
+                                borderColor: "#4a3e19",
+                                borderWidth: 1
+                            }
+                        },
+                        scales: {
+                            x: {
+                                grid: { color: "rgba(41, 45, 45, 0.45)" },
+                                ticks: { color: "#8e9393", font: { size: 10 } }
+                            },
+                            y: {
+                                min: 0,
+                                max: 100,
+                                grid: { color: "rgba(41, 45, 45, 0.45)" },
+                                ticks: { color: "#d4af37", font: { size: 10 }, callback: v => v + "%" }
+                            },
+                            y1: {
+                                position: "right",
+                                min: 0,
+                                suggestedMax: Math.max(habits.length, 3),
+                                grid: { drawOnChartArea: false },
+                                ticks: { stepSize: 1, color: "#42d98a", font: { size: 10 } }
+                            }
+                        }
+                    }
+                });
+            }
         }
 
-        weeklyChartInstance = new Chart(ctx, {
-            type: "line",
-            data: {
-                labels,
-                datasets: [
-                    {
-                        label: "Completion Rate (%)",
-                        data: percentages,
-                        borderColor: "#d4af37",
-                        backgroundColor: goldGradient,
-                        borderWidth: 2.5,
-                        fill: true,
-                        tension: 0.38,
-                        pointBackgroundColor: "#f4cf4c",
-                        pointBorderColor: "#0d0f10",
-                        pointBorderWidth: 2,
-                        pointRadius: 4,
-                        pointHoverRadius: 6,
-                        yAxisID: "y"
+        /* CATEGORY DOUGHNUT CHART */
+        const catCanvas = document.getElementById("categoryDoughnutChart");
+        if(catCanvas){
+            const map = {};
+            habits.forEach(h => {
+                const c = h.category || "General";
+                map[c] = (map[c] || 0) + 1;
+            });
+
+            const catLabels = Object.keys(map).length ? Object.keys(map) : ["No Habits"];
+            const catValues = Object.values(map).length ? Object.values(map) : [1];
+            const palette = ["#d4af37","#42d98a","#38a8e8","#f07b32","#c8a8ff","#ff7180"];
+
+            if(categoryChartInstance){
+                categoryChartInstance.data.labels = catLabels;
+                categoryChartInstance.data.datasets[0].data = catValues;
+                categoryChartInstance.update();
+            }else{
+                categoryChartInstance = new Chart(catCanvas.getContext("2d"), {
+                    type: "doughnut",
+                    data: {
+                        labels: catLabels,
+                        datasets: [{
+                            data: catValues,
+                            backgroundColor: palette,
+                            borderColor: "#111414",
+                            borderWidth: 2
+                        }]
                     },
-                    {
-                        label: "Habits Completed",
-                        data: counts,
-                        type: "bar",
-                        backgroundColor: "rgba(66, 185, 107, 0.22)",
-                        borderColor: "#42b96b",
-                        borderWidth: 1,
-                        borderRadius: 4,
-                        barThickness: 16,
-                        yAxisID: "y1"
-                    }
-                ]
-            },
-            options: {
-                responsive: true,
-                maintainAspectRatio: false,
-                animation: {
-                    duration: 900,
-                    easing: "easeOutQuart"
-                },
-                interaction: {
-                    mode: "index",
-                    intersect: false
-                },
-                plugins: {
-                    legend: {
-                        labels: {
-                            color: "#a4a8a8",
-                            font: { size: 10 }
-                        }
-                    },
-                    tooltip: {
-                        backgroundColor: "#141717",
-                        titleColor: "#f4cf4c",
-                        bodyColor: "#f4f4f4",
-                        borderColor: "#3a3216",
-                        borderWidth: 1
-                    }
-                },
-                scales: {
-                    x: {
-                        grid: { color: "rgba(41, 45, 45, 0.45)" },
-                        ticks: { color: "#858989", font: { size: 10 } }
-                    },
-                    y: {
-                        min: 0,
-                        max: 100,
-                        grid: { color: "rgba(41, 45, 45, 0.45)" },
-                        ticks: {
-                            color: "#d4af37",
-                            font: { size: 10 },
-                            callback: val => val + "%"
-                        }
-                    },
-                    y1: {
-                        position: "right",
-                        min: 0,
-                        suggestedMax: Math.max(habits.length, 5),
-                        grid: { drawOnChartArea: false },
-                        ticks: {
-                            stepSize: 1,
-                            color: "#42b96b",
-                            font: { size: 10 }
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        cutout: "66%",
+                        plugins: {
+                            legend: {
+                                position: "bottom",
+                                labels: { color: "#b2b6b6", font: { size: 10 }, boxWidth: 10 }
+                            }
                         }
                     }
-                }
+                });
             }
-        });
+        }
     }
 
     function updateDashboardStats(){
@@ -2025,9 +1693,6 @@
         const yesterday = daily[5] || today;
         const streak = getCurrentStreak();
 
-        const todayCompleted = today.completed;
-        const todayPercentage = today.percentage;
-
         animateCounter(document.getElementById("currentStreak"), streak, " days");
 
         const totalHabitSeries = daily.map((_, index) => {
@@ -2036,15 +1701,12 @@
                 if(!habit.createdAt) return true;
                 const created = new Date(habit.createdAt);
                 if(Number.isNaN(created.getTime())) return true;
-                return created.toISOString().split("T")[0] <= dateKey;
+                return getLocalDateString(created) <= dateKey;
             }).length;
         });
 
         const completedSeries = daily.map(item => item.completed);
         const progressSeries = daily.map(item => item.percentage);
-
-        completedSeries[completedSeries.length - 1] = todayCompleted;
-        progressSeries[progressSeries.length - 1] = todayPercentage;
 
         updateSparkline("totalHabitsChart", totalHabitSeries);
         updateSparkline("completedTodayChart", completedSeries);
@@ -2065,14 +1727,14 @@
         document.getElementById("currentStreakTrend").textContent =
             streak > 0
                 ? `${streak} consecutive full day${streak === 1 ? "" : "s"}`
-                : "Streak resets when a full day is missed";
+                : "Complete all habits to build your streak";
 
         const change = today.percentage - yesterday.percentage;
         document.getElementById("todayProgressTrend").textContent =
             change === 0 ? "Same as yesterday" :
             `${change > 0 ? "+" : ""}${change}% vs yesterday`;
 
-        renderWeeklyChart(daily);
+        renderCharts(daily);
     }
 
     function updateRecentActivity(today){
@@ -2098,8 +1760,11 @@
         container.innerHTML = `<div class="activity-list">` +
             completedHabits.slice(0, 3).map(h => `
                 <div class="activity-item">
-                    <i class="bi bi-check-circle-fill"></i>
-                    <span>Completed <strong>${escapeHTML(h.name || h.habitName || "Habit")}</strong> today</span>
+                    <div class="d-flex align-items-center gap-2">
+                        <i class="bi bi-check-circle-fill"></i>
+                        <span>Completed <strong>${escapeHTML(h.name || h.habitName || "Habit")}</strong></span>
+                    </div>
+                    <span class="activity-badge">Done Today</span>
                 </div>
             `).join("") +
         `</div>`;
@@ -2110,7 +1775,7 @@
         const container = document.getElementById("habitList");
         container.innerHTML = "";
 
-        const today = new Date().toISOString().split("T")[0];
+        const today = getLocalDateString();
 
         const completedToday = habits.filter(h => {
             const completedDates = Array.isArray(h.completedDates) ? h.completedDates : [];
@@ -2123,11 +1788,6 @@
         const percentage = habits.length ? Math.round((completedToday / habits.length) * 100) : 0;
 
         animateCounter(document.getElementById("todayProgress"), percentage, "%");
-
-        document.querySelectorAll(".stat-card").forEach(card => {
-            card.style.setProperty("--progress", percentage);
-        });
-
         document.getElementById("progressText").textContent = percentage + "%";
         document.getElementById("progressBar").style.width = percentage + "%";
 
@@ -2150,7 +1810,7 @@
             const completed = habit.completed === true || habit.completedToday === true || completedDates.includes(today);
 
             const row = document.createElement("div");
-            row.className = "habit-row";
+            row.className = `habit-row ${completed ? "is-done" : ""}`;
             row.style.animationDelay = `${Math.min(idx * 0.05, 0.35)}s`;
 
             const category = habit.category || "General";
@@ -2162,9 +1822,10 @@
 
             row.innerHTML = `
                 <button
+                    type="button"
                     class="habit-check ${completed ? "completed" : ""}"
-                    onclick="toggleComplete('${habit._id}', ${completed})"
-                    title="Complete habit"
+                    onclick="toggleComplete('${habit._id}')"
+                    title="${completed ? "Mark incomplete" : "Complete habit"}"
                 >
                     <i class="bi bi-check-lg"></i>
                 </button>
@@ -2189,14 +1850,16 @@
 
                 <div class="habit-actions">
                     <button
-                        class="habit-action complete"
-                        onclick="toggleComplete('${habit._id}', ${completed})"
+                        type="button"
+                        class="habit-action complete ${completed ? "is-done" : ""}"
+                        onclick="toggleComplete('${habit._id}')"
                         title="${completed ? "Undo" : "Complete"}"
                     >
                         <i class="bi ${completed ? "bi-check-circle-fill" : "bi-check-circle"}"></i>
                     </button>
 
                     <button
+                        type="button"
                         class="habit-action edit"
                         onclick="editHabit('${habit._id}')"
                         title="Edit"
@@ -2205,6 +1868,7 @@
                     </button>
 
                     <button
+                        type="button"
                         class="habit-action delete"
                         onclick="deleteHabit('${habit._id}')"
                         title="Delete"
@@ -2218,7 +1882,6 @@
         });
     }
 
-    /* ESCAPE */
     function escapeHTML(value){
         return String(value)
             .replaceAll("&","&amp;")
@@ -2228,7 +1891,7 @@
             .replaceAll("'","&#039;");
     }
 
-    /* ADD / EDIT */
+    /* ADD / EDIT HABIT */
     document.getElementById("saveHabitBtn").addEventListener("click", saveHabit);
 
     async function saveHabit(){
@@ -2260,7 +1923,7 @@
                 method,
                 headers:{ "Content-Type":"application/json" },
                 body:JSON.stringify({
-                    userId:user._id,
+                    userId: USER_ID,
                     name,
                     category,
                     frequency,
@@ -2276,7 +1939,8 @@
 
             bootstrap.Modal.getOrCreateInstance(document.getElementById("habitModal")).hide();
             resetHabitForm();
-            await loadHabits();
+            showToast(id ? "Habit updated!" : "Habit added!");
+            await loadHabits(true);
 
         }catch(error){
             console.error(error);
@@ -2292,7 +1956,7 @@
         document.getElementById("habitModalTitle").textContent = "Edit Habit";
         document.getElementById("habitId").value = habit._id;
         document.getElementById("habitName").value = habit.name || habit.habitName || "";
-        document.getElementById("habitCategory").value = habit.category || "";
+        document.getElementById("habitCategory").value = habit.category || "Health";
         document.getElementById("habitFrequency").value = habit.frequency || "Daily";
 
         const unit = habit.unit || "Times";
@@ -2319,35 +1983,53 @@
 
     document.getElementById("addHabitButton").addEventListener("click", resetHabitForm);
 
-    /* COMPLETE */
-    async function toggleComplete(id, completed){
+    /* COMPLETE / UNCOMPLETE HABIT (Optimistic + Local Date Sync) */
+    async function toggleComplete(id){
+        const today = getLocalDateString();
+        const targetHabit = habits.find(h => String(h._id) === String(id));
+
+        if(targetHabit){
+            const dates = Array.isArray(targetHabit.completedDates) ? [...targetHabit.completedDates] : [];
+            const idx = dates.indexOf(today);
+            if(idx > -1){
+                dates.splice(idx, 1);
+                targetHabit.completedToday = false;
+            }else{
+                dates.push(today);
+                targetHabit.completedToday = true;
+            }
+            targetHabit.completedDates = dates;
+            renderHabits();
+        }
+
         try{
             const response = await fetch(`${API}/api/habits/${id}/complete`, {
-                method:"PUT",
+                method:"POST",
                 headers:{ "Content-Type":"application/json" },
-                body:JSON.stringify({ userId:user._id })
+                body:JSON.stringify({ userId: USER_ID, date: today })
             });
 
+            const data = await response.json();
             if(!response.ok){
-                throw new Error("Unable to update habit");
+                throw new Error(data.message || "Unable to update habit");
             }
 
-            await loadHabits();
+            showToast(data.completed ? "Habit completed! +1 streak progress" : "Marked incomplete");
+            await loadHabits(true);
 
         }catch(error){
             console.error(error);
-            alert(error.message);
+            showToast(error.message || "Sync error");
+            await loadHabits(true);
         }
     }
 
     /* DELETE */
     async function deleteHabit(id){
-        if(!confirm("Delete this habit?")){
-            return;
-        }
+        if(!confirm("Delete this habit?")) return;
 
         try{
-            const response = await fetch(`${API}/api/habits/${id}?userId=${encodeURIComponent(user._id)}`, {
+            const response = await fetch(`${API}/api/habits/${id}?userId=${encodeURIComponent(USER_ID)}`, {
                 method:"DELETE"
             });
 
@@ -2355,7 +2037,8 @@
                 throw new Error("Unable to delete habit");
             }
 
-            await loadHabits();
+            showToast("Habit deleted");
+            await loadHabits(true);
 
         }catch(error){
             console.error(error);
@@ -2370,10 +2053,8 @@
             button.classList.add("active");
 
             const filter = button.dataset.filter;
-
             document.querySelectorAll("#habitList .habit-row").forEach(row => {
                 const completed = row.querySelector(".habit-check")?.classList.contains("completed");
-
                 if(filter === "all"){
                     row.style.display = "";
                 }else if(filter === "completed"){
@@ -2422,7 +2103,7 @@
                 method:"POST",
                 headers:{ "Content-Type":"application/json" },
                 body:JSON.stringify({
-                    userId:user._id,
+                    userId: USER_ID,
                     title,
                     description,
                     target
@@ -2435,11 +2116,11 @@
             }
 
             bootstrap.Modal.getOrCreateInstance(document.getElementById("goalModal")).hide();
-
             document.getElementById("goalTitle").value = "";
             document.getElementById("goalDescription").value = "";
             document.getElementById("goalTarget").value = "";
             message.textContent = "";
+            showToast("Goal created!");
 
         }catch(error){
             console.error(error);
